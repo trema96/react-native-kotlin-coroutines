@@ -1,50 +1,41 @@
-# Welcome to your Expo app 👋
+# Sample of kotlin coroutines and react-native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The app has 3 buttons, to run many:
+- Plain js await of already resolved promises
+- Kotlin coroutines `.await()` of js promises
+- Plain js await of promises resolved through setTimeout(0)
 
-## Get started
+Plain js await of already resolved promises is almost instantaneous.
 
-1. Install dependencies
+However, kotlin coroutines await will go through the SetTimeoutDispatcher, and on react native this is extremely slow.
 
-   ```bash
-   npm install
-   ```
+You can see the performances are similar to plain js await of promises resolved through setTimeout(0), which confirms
+that is the issue.
 
-2. Start the app
+# Running
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+First time setup (before running on ios or android):
 
 ```bash
-npm run reset-project
+npm run setup
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Running on ios:
 
-## Learn more
+```bash
+npm run ios
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Running on android:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Create `local.properties` in `./android` and set your sdk location
 
-## Join the community
+```properties
+sdk.dir=/Users/me/Library/Android/sdk
+```
 
-Join our community of developers creating universal apps.
+2. run it. The building uses a specific version of ndk and will download it if you don't have it available, so the first run might take some time to start
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run android
+```
